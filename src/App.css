@@ -1,0 +1,33 @@
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  padding: 15px;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.map-pane {
+  flex: 65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metrics-pane {
+  flex: 35;
+}
+
+.placeholder-map {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.siren-active-global {
+  background-color: #3f0f0f;
+  border: 4px solid var(--alert-red);
+}
+
+.siren-active-global * {
+  /* This is to show a harsh effect but let's just keep the background red */
+}

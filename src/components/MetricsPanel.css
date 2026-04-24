@@ -1,0 +1,114 @@
+.metrics-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.alerts-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 200px;
+}
+
+.alerts-list {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 5px;
+}
+
+/* Custom scrollbar for webkit */
+.metrics-panel::-webkit-scrollbar,
+.alerts-list::-webkit-scrollbar {
+  width: 6px;
+}
+.metrics-panel::-webkit-scrollbar-thumb,
+.alerts-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.stat-card {
+  background: rgba(0,0,0,0.3);
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-card .label { color: var(--text-muted); font-size: 0.9em; }
+.stat-card .value { font-size: 1.5em; font-weight: bold; color: var(--accent-blue); }
+
+.alert-item {
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+  border-left: 4px solid var(--warning-yellow);
+}
+.alert-item.critical { border-left-color: var(--alert-red); background: rgba(239, 68, 68, 0.1); }
+.alert-item.info { border-left-color: var(--accent-blue); background: rgba(56, 189, 248, 0.08); }
+
+.alert-badge {
+  display: inline-block;
+  margin-left: 8px;
+  background: var(--alert-red);
+  color: #fff;
+  font-size: 0.75em;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
+/* Newest alert slides in from top */
+.alert-new {
+  animation: slide-in-top 0.4s ease forwards;
+}
+
+@keyframes slide-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-controls h4 {
+  margin: 0 0 10px 0;
+  color: var(--text-muted);
+}
+
+.playbook-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  cursor: pointer;
+  font-size: 0.85em;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.playbook-btn:hover {
+  filter: brightness(1.2);
+}
+
+.playbook-btn.danger { border-color: var(--alert-red); color: var(--alert-red); }
+.playbook-btn.warning { border-color: var(--warning-yellow); color: var(--warning-yellow); }
+.playbook-btn.info { border-color: var(--accent-blue); color: var(--accent-blue); }
