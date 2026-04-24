@@ -59,6 +59,18 @@
 .alert-item.critical { border-left-color: var(--alert-red); background: rgba(239, 68, 68, 0.1); }
 .alert-item.info { border-left-color: var(--accent-blue); background: rgba(56, 189, 248, 0.08); }
 
+.alert-badge {
+  display: inline-block;
+  margin-left: 8px;
+  background: var(--alert-red);
+  color: #fff;
+  font-size: 0.75em;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+
 /* Newest alert slides in from top */
 .alert-new {
   animation: slide-in-top 0.4s ease forwards;

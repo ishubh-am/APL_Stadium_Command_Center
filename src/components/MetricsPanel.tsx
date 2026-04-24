@@ -4,6 +4,7 @@ import './MetricsPanel.css';
 
 export const MetricsPanel: React.FC = () => {
   const { totalAttendance, heatIndex, alerts, matchState, phaseProgress } = useStore();
+  const criticalAlerts = alerts.filter(a => a.type === 'critical');
   const alertsListRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to top whenever a new alert arrives
@@ -36,11 +37,22 @@ export const MetricsPanel: React.FC = () => {
       </div>
       
       <div className="alerts-section">
-        <h3 style={{ marginTop: 0 }}>Active Alerts</h3>
+        <h3 style={{ marginTop: 0 }}>
+          🚨 Critical Alerts
+          {criticalAlerts.length > 0 && (
+            <span className="alert-badge">{criticalAlerts.length}</span>
+          )}
+        </h3>
         <div className="alerts-list" ref={alertsListRef}>
-          {alerts.map((a, idx) => (
-            <div key={a.id} className={`alert-item ${a.type} ${idx === 0 ? 'alert-new' : ''}`}>
-              <strong>{a.zone}:</strong> {a.message}
+          {criticalAlerts.length === 0 && (
+            <div style={{ color: 'var(--text-muted)', padding: '10px', fontStyle: 'italic' }}>No critical alerts</div>
+          )}
+          {criticalAlerts.map((a, idx) => (
+            <div key={a.id} className={`alert-item critical ${idx === 0 ? 'alert-new' : ''}`}>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <strong>{a.zone}</strong>
+              </div>
+              <span>{a.message}</span>
             </div>
           ))}
         </div>
