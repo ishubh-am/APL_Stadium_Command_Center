@@ -27,13 +27,41 @@ export const MetricsPanel: React.FC = () => {
       </div>
       
       <div className="alerts-section">
-        <h3>Active Alerts</h3>
+        <h3 style={{ marginTop: 0 }}>Active Alerts</h3>
         <div className="alerts-list">
           {alerts.map(a => (
             <div key={a.id} className={`alert-item ${a.type}`}>
               <strong>{a.zone}:</strong> {a.message}
             </div>
           ))}
+        </div>
+      </div>
+
+      <div className="admin-controls">
+        <h3 style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '15px' }}>Admin Controls</h3>
+        
+        <div className="control-group">
+          <h4>SOP Playbooks</h4>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <button className="playbook-btn danger" onClick={() => alert('Executing Medical Emergency Protocol...')}>🏥 Medical Emergency</button>
+            <button className="playbook-btn warning" onClick={() => alert('Executing Shelter in Place...')}>⛈️ Shelter In Place</button>
+          </div>
+        </div>
+
+        <div className="control-group" style={{ marginTop: '15px' }}>
+          <h4>Signage Override API</h4>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <button className="playbook-btn info" onClick={() => alert('Signage updated: Redirecting to Gate 4')}>➡️ Redirect to Gate 4</button>
+            <button className="playbook-btn info" onClick={() => alert('Signage updated: Concourse A Full')}>🛑 Block Concourse A</button>
+          </div>
+        </div>
+
+        <div className="control-group" style={{ marginTop: '15px', background: 'rgba(0,0,0,0.3)', padding: '10px', borderRadius: '8px' }}>
+          <h4>Weather Radar Intel</h4>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span>Rain Probability (Next 30m):</span>
+            <span style={{ color: 'var(--alert-red)', fontWeight: 'bold' }}>85%</span>
+          </div>
         </div>
       </div>
     </div>

@@ -46,6 +46,7 @@ export const useStore = create<StadiumState>((set) => ({
         body: alert.message,
       });
     }
-    return { alerts: [alert, ...state.alerts].slice(0, 5) };
+    // Keep up to 50 alerts in history
+    return { alerts: [alert, ...state.alerts].slice(0, 50) };
   })
 }));
