@@ -141,7 +141,7 @@ wss.on('connection', ws => {
 // ── Static Frontend ──────────────────────────────────────────────────────────
 
 app.use(express.static(join(__dirname, 'dist')));
-app.get('*', (_req, res) => res.sendFile(join(__dirname, 'dist', 'index.html')));
+app.get('/{*splat}', (_req, res) => res.sendFile(join(__dirname, 'dist', 'index.html')));
 
 // ── Start ────────────────────────────────────────────────────────────────────
 
