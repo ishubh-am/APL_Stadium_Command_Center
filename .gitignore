@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent and Worktree files
+.agent
+.superpowers
+.worktrees/
