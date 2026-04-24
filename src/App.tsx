@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { MetricsPanel } from './components/MetricsPanel';
 import { StadiumMap } from './components/StadiumMap';
 import { useStore } from './store/useStore';
