@@ -2,7 +2,13 @@ import { useStore } from '../store/useStore';
 
 export const startTelemetry = () => {
   const connect = () => {
-    const ws = new WebSocket('ws://localhost:8080');
+    // In production (Cloud Run), use the same host over wss://
+    // In local dev, use ws://localhost:8080
+    const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    const host = window.location.hostname === 'localhost'
+      ? 'localhost:8080'
+      : window.location.host;
+    const ws = new WebSocket(`${protocol}://${host}`);
 
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);

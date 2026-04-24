@@ -35,7 +35,7 @@ export const MetricsPanel: React.FC = () => {
           <span className="value">{heatIndex}°C</span>
         </div>
       </div>
-      
+
       <div className="alerts-section">
         <h3 style={{ marginTop: 0 }}>
           🚨 Critical Alerts
@@ -60,7 +60,7 @@ export const MetricsPanel: React.FC = () => {
 
       <div className="admin-controls">
         <h3 style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '15px' }}>Admin Controls</h3>
-        
+
         <div className="control-group">
           <h4>SOP Playbooks</h4>
           <div style={{ display: 'flex', gap: '10px' }}>
