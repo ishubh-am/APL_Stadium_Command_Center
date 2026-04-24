@@ -1,0 +1,92 @@
+.stadium-map {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.map-controls {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.map-controls button {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.map-controls button.active {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+.map-visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  max-width: 80vh;
+  margin: 0 auto;
+}
+
+.field {
+  width: 40%;
+  height: 60%;
+  background: rgba(16, 185, 129, 0.2);
+  border: 2px solid var(--safe-green);
+  border-radius: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.zone {
+  position: absolute;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.5s ease;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Zone positions */
+#gate-1 { top: 5%; left: 50%; transform: translateX(-50%); }
+#gate-2 { right: 5%; top: 50%; transform: translateY(-50%); }
+#gate-3 { bottom: 5%; left: 50%; transform: translateX(-50%); }
+#gate-4 { left: 5%; top: 50%; transform: translateY(-50%); }
+#concourse-a { top: 20%; left: 20%; }
+#concourse-b { bottom: 20%; right: 20%; }
+
+/* Density states */
+.zone.safe { background: rgba(16, 185, 129, 0.3); color: #fff; border-color: var(--safe-green); }
+.zone.warning { background: rgba(245, 158, 11, 0.4); color: #fff; border-color: var(--warning-yellow); }
+.zone.critical { background: rgba(239, 68, 68, 0.6); color: #fff; border-color: var(--alert-red); animation: pulse 2s infinite; }
+.zone.siren-active { background: #000; color: var(--alert-red); border: 2px solid var(--alert-red); }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
