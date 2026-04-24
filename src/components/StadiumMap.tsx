@@ -1,18 +1,35 @@
+import { useState } from 'react';
 import { useStore } from '../store/useStore';
 import './StadiumMap.css';
 
 export const StadiumMap: React.FC = () => {
   const { sirenMode } = useStore();
+  const [activeLevel, setActiveLevel] = useState(1);
   
-  // Simulated zones for the stadium
-  const zones = [
-    { id: 'gate-1', name: 'Gate 1 (North)', type: 'gate', density: 0.8 },
-    { id: 'gate-2', name: 'Gate 2 (East)', type: 'gate', density: 0.4 },
-    { id: 'gate-3', name: 'Gate 3 (South)', type: 'gate', density: 0.9 },
-    { id: 'gate-4', name: 'Gate 4 (West)', type: 'gate', density: 0.2 },
-    { id: 'concourse-a', name: 'Concourse A', type: 'concourse', density: 0.6 },
-    { id: 'concourse-b', name: 'Concourse B', type: 'concourse', density: 0.5 },
-  ];
+  // Simulated zones for the stadium based on levels
+  const getZonesForLevel = (level: number) => {
+    if (level === 1) {
+      return [
+        { id: 'gate-1', name: 'Gate 1 (North)', type: 'gate', density: 0.8 },
+        { id: 'gate-2', name: 'Gate 2 (East)', type: 'gate', density: 0.4 },
+        { id: 'gate-3', name: 'Gate 3 (South)', type: 'gate', density: 0.9 },
+        { id: 'gate-4', name: 'Gate 4 (West)', type: 'gate', density: 0.2 },
+        { id: 'concourse-a', name: 'Concourse A', type: 'concourse', density: 0.6 },
+        { id: 'concourse-b', name: 'Concourse B', type: 'concourse', density: 0.5 },
+      ];
+    } else if (level === 2) {
+      return [
+        { id: 'food-court-1', name: 'F&B North', type: 'food', density: 0.95 },
+        { id: 'food-court-2', name: 'F&B South', type: 'food', density: 0.3 },
+        { id: 'lounge-a', name: 'VIP Lounge', type: 'concourse', density: 0.2 },
+      ];
+    } else {
+      return [
+        { id: 'upper-tier-n', name: 'Upper North', type: 'seating', density: 0.7 },
+        { id: 'upper-tier-s', name: 'Upper South', type: 'seating', density: 0.8 },
+      ];
+    }
+  };
 
   const getDensityClass = (density: number) => {
     if (sirenMode) return 'siren-active';
@@ -21,16 +38,17 @@ export const StadiumMap: React.FC = () => {
     return 'safe';
   };
 
+  const zones = getZonesForLevel(activeLevel);
+
   return (
     <div className="stadium-map">
       <div className="map-controls">
-        <button className="active">Level 1</button>
-        <button>Level 2</button>
-        <button>Level 3</button>
+        <button className={activeLevel === 1 ? 'active' : ''} onClick={() => setActiveLevel(1)}>Level 1 (Gates)</button>
+        <button className={activeLevel === 2 ? 'active' : ''} onClick={() => setActiveLevel(2)}>Level 2 (Concourse)</button>
+        <button className={activeLevel === 3 ? 'active' : ''} onClick={() => setActiveLevel(3)}>Level 3 (Upper)</button>
       </div>
       
       <div className="map-visual">
-        {/* Abstract representation of the stadium */}
         <div className="field">
           <span>Pitch</span>
         </div>

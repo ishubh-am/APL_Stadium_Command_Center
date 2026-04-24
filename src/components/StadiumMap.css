@@ -71,13 +71,22 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Zone positions */
+/* Zone positions Level 1 */
 #gate-1 { top: 5%; left: 50%; transform: translateX(-50%); }
 #gate-2 { right: 5%; top: 50%; transform: translateY(-50%); }
 #gate-3 { bottom: 5%; left: 50%; transform: translateX(-50%); }
 #gate-4 { left: 5%; top: 50%; transform: translateY(-50%); }
 #concourse-a { top: 20%; left: 20%; }
 #concourse-b { bottom: 20%; right: 20%; }
+
+/* Zone positions Level 2 */
+#food-court-1 { top: 15%; left: 50%; transform: translateX(-50%); }
+#food-court-2 { bottom: 15%; left: 50%; transform: translateX(-50%); }
+#lounge-a { top: 50%; left: 15%; transform: translateY(-50%); }
+
+/* Zone positions Level 3 */
+#upper-tier-n { top: 10%; left: 50%; transform: translateX(-50%); width: 40%; }
+#upper-tier-s { bottom: 10%; left: 50%; transform: translateX(-50%); width: 40%; }
 
 /* Density states */
 .zone.safe { background: rgba(16, 185, 129, 0.3); color: #fff; border-color: var(--safe-green); }
