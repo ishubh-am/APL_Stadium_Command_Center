@@ -2,7 +2,7 @@ import { useStore } from '../store/useStore';
 import './StadiumMap.css';
 
 export const StadiumMap: React.FC = () => {
-  const { sirenMode, activeLevel, setActiveLevel, predictionOffset, setPredictionOffset, zoneDensities } = useStore();
+  const { sirenMode, activeLevel, setActiveLevel, predictionOffset, setPredictionOffset, zoneDensities, alerts } = useStore();
   
   // Simulated zones for the stadium based on levels
   const getZonesForLevel = (level: number) => {
@@ -69,13 +69,18 @@ export const StadiumMap: React.FC = () => {
           // Simulate predictive growth
           const predictedDensity = Math.min(1.0, baseDensity + (predictionOffset * 0.02 * baseDensity));
           
+          // Check if this zone has an active alert
+          const hasAlert = alerts.some(a => a.zone === zone.name || a.zone === zone.id);
+          const alertClass = hasAlert ? 'has-active-alert' : '';
+
           return (
             <div 
               key={zone.id} 
-              className={`zone ${zone.type} ${getDensityClass(predictedDensity)}`}
+              className={`zone ${zone.type} ${getDensityClass(predictedDensity)} ${alertClass}`}
               id={zone.id}
             >
-              {zone.name}
+              {hasAlert && <span className="zone-alert-icon">⚠️</span>}
+              <span className="zone-name">{zone.name}</span>
               {predictionOffset > 0 && <div className="prediction-indicator">{(predictedDensity * 100).toFixed(0)}%</div>}
             </div>
           );
