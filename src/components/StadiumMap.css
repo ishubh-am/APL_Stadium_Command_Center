@@ -99,3 +99,29 @@
   70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
   100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
 }
+
+.predictive-control {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 15px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.predictive-control label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.prediction-indicator {
+  margin-top: 5px;
+  font-size: 0.8em;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  padding: 2px 5px;
+}

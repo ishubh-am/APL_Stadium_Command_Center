@@ -9,6 +9,12 @@ function App() {
   const { sirenMode, setSirenMode } = useStore();
 
   useEffect(() => {
+    // Request Notification permission for Admin alerts
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      if (Notification.permission !== 'granted' && Notification.permission !== 'denied') {
+        Notification.requestPermission();
+      }
+    }
     startTelemetry();
   }, []);
 
