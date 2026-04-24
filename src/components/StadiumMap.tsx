@@ -2,29 +2,29 @@ import { useStore } from '../store/useStore';
 import './StadiumMap.css';
 
 export const StadiumMap: React.FC = () => {
-  const { sirenMode, activeLevel, setActiveLevel, predictionOffset, setPredictionOffset } = useStore();
+  const { sirenMode, activeLevel, setActiveLevel, predictionOffset, setPredictionOffset, zoneDensities } = useStore();
   
   // Simulated zones for the stadium based on levels
   const getZonesForLevel = (level: number) => {
     if (level === 1) {
       return [
-        { id: 'gate-1', name: 'Gate 1 (North)', type: 'gate', baseDensity: 0.8 },
-        { id: 'gate-2', name: 'Gate 2 (East)', type: 'gate', baseDensity: 0.4 },
-        { id: 'gate-3', name: 'Gate 3 (South)', type: 'gate', baseDensity: 0.9 },
-        { id: 'gate-4', name: 'Gate 4 (West)', type: 'gate', baseDensity: 0.2 },
-        { id: 'concourse-a', name: 'Concourse A', type: 'concourse', baseDensity: 0.6 },
-        { id: 'concourse-b', name: 'Concourse B', type: 'concourse', baseDensity: 0.5 },
+        { id: 'gate-1', name: 'Gate 1 (North)', type: 'gate' },
+        { id: 'gate-2', name: 'Gate 2 (East)', type: 'gate' },
+        { id: 'gate-3', name: 'Gate 3 (South)', type: 'gate' },
+        { id: 'gate-4', name: 'Gate 4 (West)', type: 'gate' },
+        { id: 'concourse-a', name: 'Concourse A', type: 'concourse' },
+        { id: 'concourse-b', name: 'Concourse B', type: 'concourse' },
       ];
     } else if (level === 2) {
       return [
-        { id: 'food-court-1', name: 'F&B North', type: 'food', baseDensity: 0.95 },
-        { id: 'food-court-2', name: 'F&B South', type: 'food', baseDensity: 0.3 },
-        { id: 'lounge-a', name: 'VIP Lounge', type: 'concourse', baseDensity: 0.2 },
+        { id: 'food-court-1', name: 'F&B North', type: 'food' },
+        { id: 'food-court-2', name: 'F&B South', type: 'food' },
+        { id: 'lounge-a', name: 'VIP Lounge', type: 'concourse' },
       ];
     } else {
       return [
-        { id: 'upper-tier-n', name: 'Upper North', type: 'seating', baseDensity: 0.7 },
-        { id: 'upper-tier-s', name: 'Upper South', type: 'seating', baseDensity: 0.8 },
+        { id: 'upper-tier-n', name: 'Upper North', type: 'seating' },
+        { id: 'upper-tier-s', name: 'Upper South', type: 'seating' },
       ];
     }
   };
@@ -64,8 +64,10 @@ export const StadiumMap: React.FC = () => {
         </div>
         
         {zones.map((zone) => {
-          // Simulate predictive growth: density increases over time based on current value
-          const predictedDensity = Math.min(1.0, zone.baseDensity + (predictionOffset * 0.02 * zone.baseDensity));
+          // Read actual density from WebSockets, fallback to 0.1
+          const baseDensity = zoneDensities[zone.id] || 0.1;
+          // Simulate predictive growth
+          const predictedDensity = Math.min(1.0, baseDensity + (predictionOffset * 0.02 * baseDensity));
           
           return (
             <div 

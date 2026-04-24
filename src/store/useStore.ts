@@ -13,7 +13,11 @@ interface StadiumState {
   alerts: Alert[];
   sirenMode: boolean;
   activeLevel: number;
-  predictionOffset: number; // minutes into the future (0-15)
+  predictionOffset: number;
+  matchState: string;
+  matchPhase: string;
+  phaseProgress: number;
+  zoneDensities: Record<string, number>;
   setSirenMode: (active: boolean) => void;
   setActiveLevel: (level: number) => void;
   setPredictionOffset: (offset: number) => void;
@@ -22,22 +26,24 @@ interface StadiumState {
 }
 
 export const useStore = create<StadiumState>((set) => ({
-  totalAttendance: 85400,
-  heatIndex: 32,
+  totalAttendance: 0,
+  heatIndex: 28,
   alerts: [],
   sirenMode: false,
   activeLevel: 1,
   predictionOffset: 0,
+  matchState: 'Connecting...',
+  matchPhase: 'INIT',
+  phaseProgress: 0,
+  zoneDensities: {},
   setSirenMode: (active) => set({ sirenMode: active }),
   setActiveLevel: (level) => set({ activeLevel: level }),
   setPredictionOffset: (offset) => set({ predictionOffset: offset }),
   updateTelemetry: (data) => set((state) => ({ ...state, ...data })),
   addAlert: (alert) => set((state) => {
-    // Trigger OS Notification for critical alerts if permitted
-    if (alert.type === 'critical' && Notification.permission === 'granted') {
+    if (alert.type === 'critical' && typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
       new Notification(`🚨 Critical Alert: ${alert.zone}`, {
         body: alert.message,
-        icon: '/vite.svg'
       });
     }
     return { alerts: [alert, ...state.alerts].slice(0, 5) };
