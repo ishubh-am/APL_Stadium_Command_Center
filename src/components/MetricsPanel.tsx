@@ -1,8 +1,17 @@
+import { useEffect, useRef } from 'react';
 import { useStore } from '../store/useStore';
 import './MetricsPanel.css';
 
 export const MetricsPanel: React.FC = () => {
   const { totalAttendance, heatIndex, alerts, matchState, phaseProgress } = useStore();
+  const alertsListRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll to top whenever a new alert arrives
+  useEffect(() => {
+    if (alertsListRef.current) {
+      alertsListRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [alerts.length]);
 
   return (
     <div className="metrics-panel glass-panel">
@@ -28,9 +37,9 @@ export const MetricsPanel: React.FC = () => {
       
       <div className="alerts-section">
         <h3 style={{ marginTop: 0 }}>Active Alerts</h3>
-        <div className="alerts-list">
-          {alerts.map(a => (
-            <div key={a.id} className={`alert-item ${a.type}`}>
+        <div className="alerts-list" ref={alertsListRef}>
+          {alerts.map((a, idx) => (
+            <div key={a.id} className={`alert-item ${a.type} ${idx === 0 ? 'alert-new' : ''}`}>
               <strong>{a.zone}:</strong> {a.message}
             </div>
           ))}
