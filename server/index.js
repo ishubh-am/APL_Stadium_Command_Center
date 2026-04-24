@@ -6,6 +6,7 @@ import { dirname, join } from 'path';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+const ROOT = join(__dirname, '..'); // /app/server/../ = /app/
 
 const app = express();
 const server = createServer(app);
@@ -140,8 +141,8 @@ wss.on('connection', ws => {
 
 // ── Static Frontend ──────────────────────────────────────────────────────────
 
-app.use(express.static(join(__dirname, 'dist')));
-app.get('/{*splat}', (_req, res) => res.sendFile(join(__dirname, 'dist', 'index.html')));
+app.use(express.static(join(ROOT, 'dist')));
+app.get('/{*splat}', (_req, res) => res.sendFile(join(ROOT, 'dist', 'index.html')));
 
 // ── Start ────────────────────────────────────────────────────────────────────
 
